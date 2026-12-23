@@ -18,3 +18,4 @@ Altyapı: `claude-infra/claude-azuredeploy.json`
 Bu uygulama GitHub eğitim videosunda kullanılıyor.
 Bu satır GitHub üzerinden eklendi.
 Sorular için issue açabilirsiniz.
+Katkılar pull request ile gelir.
