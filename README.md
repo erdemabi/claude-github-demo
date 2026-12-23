@@ -15,3 +15,4 @@ http://localhost:3000 adresini açın. `PORT` ve `APP_ENV` environment variable'
 Branch → pull request → build ve test → merge → dev'e otomatik deploy → onayla prod'a deploy.
 
 Altyapı: `claude-infra/claude-azuredeploy.json`
+Bu uygulama GitHub eğitim videosunda kullanılıyor.
