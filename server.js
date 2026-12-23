@@ -19,7 +19,7 @@ function sayfa() {
   <h1>${BASLIK}</h1>
   <p>Environment: <strong>${escapeHtml(APP_ENV)}</strong></p>
   <p>Versiyon: <strong>${escapeHtml(version)}</strong></p>
-  <p><a href="mailto:iletisim@example.com">İletişim</a></p>
+  <p><a href="mailto:iletisim@example.com">Bize ulaşın</a></p>
 </body>
 </html>`;
 }
