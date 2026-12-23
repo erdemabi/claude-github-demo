@@ -32,3 +32,45 @@ jobs:
             server.js
             package.json
             package-lock.json
+
+  deploy-dev:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: claude-app
+          path: claude-app
+
+      - id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.APP_NAME }}
+          publish-profile: ${{ secrets.CLAUDE_AZURE_PUBLISH_PROFILE }}
+          package: claude-app
+
+      - name: Siteyi kontrol et
+        run: curl --fail --silent --show-error --retry 12 --retry-delay 10 --retry-all-errors "${{ steps.deploy.outputs.webapp-url }}"
+
+  deploy-prod:
+    needs: deploy-dev
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: claude-app
+          path: claude-app
+
+      - id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.APP_NAME }}
+          publish-profile: ${{ secrets.CLAUDE_AZURE_PUBLISH_PROFILE }}
+          package: claude-app
+
+      - name: Siteyi kontrol et
+        run: curl --fail --silent --show-error --retry 12 --retry-delay 10 --retry-all-errors "${{ steps.deploy.outputs.webapp-url }}"
