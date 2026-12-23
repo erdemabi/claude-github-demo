@@ -16,3 +16,4 @@ Branch → pull request → build ve test → merge → dev'e otomatik deploy �
 
 Altyapı: `claude-infra/claude-azuredeploy.json`
 Bu uygulama GitHub eğitim videosunda kullanılıyor.
+Bu satır GitHub üzerinden eklendi.
