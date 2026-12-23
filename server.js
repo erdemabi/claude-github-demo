@@ -3,7 +3,7 @@ const { version } = require('./package.json');
 
 const PORT = process.env.PORT || 3000;
 const APP_ENV = process.env.APP_ENV || 'local';
-const BASLIK = 'Claude Demo: Takım A';
+const BASLIK = 'Claude Demo: Takım B';
 
 const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
