@@ -11,6 +11,6 @@ test('ana sayfa environment ve versiyonu gösterir', async (t) => {
   const html = await res.text();
 
   assert.strictEqual(res.status, 200);
-  assert.match(html, /Environment: <strong>local<\/strong>/);
+  assert.match(html, /Environment: <strong>lokal<\/strong>/);
   assert.ok(html.includes(`Versiyon: <strong>${version}</strong>`));
 });
